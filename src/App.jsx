@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
+import { formatINRShort } from "./lib/format.js";
 import {
   Chart, ArcElement, Tooltip, Legend, DoughnutController,
   BarController, BarElement, CategoryScale, LinearScale,
@@ -109,11 +110,6 @@ const greeting = () => {
 };
 
 const formatINR = (n) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 }).format(n);
-const formatINRShort = (n) => {
-  if (n >= 100000) return `₹${(n/100000).toFixed(1)}L`;
-  if (n >= 1000)   return `₹${(n/1000).toFixed(1)}K`;
-  return `₹${Math.round(n)}`;
-};
 
 // Saves a file: shares it via the Android share sheet in the APK, downloads it in the browser.
 async function saveFile(filename, content, mime) {
